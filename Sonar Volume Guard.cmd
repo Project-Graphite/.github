@@ -1,17 +1,19 @@
 <# :
 @echo off
-set "SAM_SOURCE=%~f0"
-start "" powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content -LiteralPath $env:SAM_SOURCE -Raw)))"
+set "SONAR_VOLUME_GUARD_SOURCE=%~f0"
+start "" powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Get-Content -LiteralPath $env:SONAR_VOLUME_GUARD_SOURCE -Raw)))"
 exit /b
 #>
 param([switch]$Watch)
 
 $ErrorActionPreference = 'Stop'
-$installDir = Join-Path $env:LOCALAPPDATA 'SonarAppMuter'
-$installedScript = Join-Path $installDir 'SonarAppMuter.ps1'
+$installDir = Join-Path $env:LOCALAPPDATA 'SonarVolumeGuard'
+$installedScript = Join-Path $installDir 'SonarVolumeGuard.ps1'
 $configPath = Join-Path $installDir 'config.json'
 $logPath = Join-Path $installDir 'errors.log'
-$shortcutPath = Join-Path ([Environment]::GetFolderPath('Startup')) 'Sonar App Muter.lnk'
+$shortcutPath = Join-Path ([Environment]::GetFolderPath('Startup')) 'Sonar Volume Guard.lnk'
+$legacyInstallDir = Join-Path $env:LOCALAPPDATA 'SonarAppMuter'
+$legacyShortcutPath = Join-Path ([Environment]::GetFolderPath('Startup')) 'Sonar App Muter.lnk'
 $powershellPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
 $watchArguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$installedScript`" -Watch"
 
@@ -20,8 +22,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Threading;
 
-namespace SonarAppMuter
+namespace SonarVolumeGuard
 {
     [ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")]
     class MMDeviceEnumeratorComObject { }
@@ -107,16 +110,28 @@ namespace SonarAppMuter
         int GetMasterVolume(out float level);
     }
 
-    public static class AudioSessions
+    [ComImport, Guid("5CDF2C82-841E-4546-9722-0CF74078229A"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IAudioEndpointVolume
+    {
+        int RegisterControlChangeNotify(IntPtr client);
+        int UnregisterControlChangeNotify(IntPtr client);
+        int GetChannelCount(out int count);
+        int SetMasterVolumeLevel(float decibels, ref Guid eventContext);
+        int SetMasterVolumeLevelScalar(float level, ref Guid eventContext);
+        int GetMasterVolumeLevel(out float decibels);
+        int GetMasterVolumeLevelScalar(out float level);
+    }
+
+    public static class Audio
     {
         [DllImport("ole32.dll")]
         static extern int PropVariantClear(ref PropVariant value);
 
-        static IEnumerable<IMMDevice> ActiveRenderDevices()
+        static IEnumerable<IMMDevice> ActiveDevices(int dataFlow)
         {
             var enumerator = (IMMDeviceEnumerator)new MMDeviceEnumeratorComObject();
             IMMDeviceCollection devices;
-            Marshal.ThrowExceptionForHR(enumerator.EnumAudioEndpoints(0, 1, out devices));
+            Marshal.ThrowExceptionForHR(enumerator.EnumAudioEndpoints(dataFlow, 1, out devices));
             int count;
             Marshal.ThrowExceptionForHR(devices.GetCount(out count));
             for (int i = 0; i < count; i++)
@@ -171,18 +186,28 @@ namespace SonarAppMuter
             return Array.Exists(names, candidate => string.Equals(candidate, name, StringComparison.OrdinalIgnoreCase));
         }
 
-        public static string[] DeviceNames()
+        static string[] Names(int dataFlow)
         {
             var names = new List<string>();
-            foreach (var device in ActiveRenderDevices())
+            foreach (var device in ActiveDevices(dataFlow))
                 names.Add(FriendlyName(device));
             return names.ToArray();
+        }
+
+        public static string[] DeviceNames()
+        {
+            return Names(0);
+        }
+
+        public static string[] MicrophoneNames()
+        {
+            return Names(1);
         }
 
         public static string[] ProcessNames()
         {
             var names = new List<string>();
-            foreach (var device in ActiveRenderDevices())
+            foreach (var device in ActiveDevices(0))
                 foreach (var session in Sessions(device))
                 {
                     var name = ProcessName(session);
@@ -194,7 +219,7 @@ namespace SonarAppMuter
 
         public static void Mute(string[] deviceNames, string[] processNames)
         {
-            foreach (var device in ActiveRenderDevices())
+            foreach (var device in ActiveDevices(0))
             {
                 if (!Contains(deviceNames, FriendlyName(device)))
                     continue;
@@ -213,18 +238,46 @@ namespace SonarAppMuter
                 }
             }
         }
+
+        public static void HoldLevel(string[] microphoneNames, float level, int milliseconds)
+        {
+            var volumes = new List<IAudioEndpointVolume>();
+            var volumeId = typeof(IAudioEndpointVolume).GUID;
+            foreach (var device in ActiveDevices(1))
+            {
+                if (!Contains(microphoneNames, FriendlyName(device)))
+                    continue;
+                object volume;
+                Marshal.ThrowExceptionForHR(device.Activate(ref volumeId, 23, IntPtr.Zero, out volume));
+                volumes.Add((IAudioEndpointVolume)volume);
+            }
+            for (int elapsed = 0; elapsed < milliseconds; elapsed += 100)
+            {
+                foreach (var volume in volumes)
+                {
+                    float current;
+                    Marshal.ThrowExceptionForHR(volume.GetMasterVolumeLevelScalar(out current));
+                    if (Math.Abs(current - level) < 0.005f)
+                        continue;
+                    var eventContext = Guid.Empty;
+                    Marshal.ThrowExceptionForHR(volume.SetMasterVolumeLevelScalar(level, ref eventContext));
+                }
+                Thread.Sleep(100);
+            }
+        }
     }
 }
 '@
 
 if ($Watch) {
-    $mutex = New-Object System.Threading.Mutex($false, 'Local\SonarAppMuterWatcher')
+    $mutex = New-Object System.Threading.Mutex($false, 'Local\SonarVolumeGuardWatcher')
     if (-not $mutex.WaitOne(0)) { return }
     $lastError = $null
     while (Test-Path -LiteralPath $configPath) {
         try {
             $config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
-            [SonarAppMuter.AudioSessions]::Mute(@($config.Devices), @($config.Apps))
+            [SonarVolumeGuard.Audio]::Mute(@($config.Devices), @($config.Apps))
+            [SonarVolumeGuard.Audio]::HoldLevel(@($config.Microphones), $config.MicrophoneLevel / 100, 3000)
             $lastError = $null
         }
         catch {
@@ -232,8 +285,8 @@ if ($Watch) {
                 $lastError = "$_"
                 Add-Content -LiteralPath $logPath -Value "$(Get-Date -Format s) $lastError"
             }
+            Start-Sleep -Seconds 3
         }
-        Start-Sleep -Seconds 3
     }
     return
 }
@@ -252,24 +305,30 @@ function New-CheckedList($names, $checkedNames) {
 }
 
 function Show-Message($text, $icon) {
-    [void][System.Windows.Forms.MessageBox]::Show($text, 'Sonar App Muter', 'OK', $icon)
+    [void][System.Windows.Forms.MessageBox]::Show($text, 'Sonar Volume Guard', 'OK', $icon)
 }
 
-$saved = if (Test-Path -LiteralPath $configPath) { Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json }
-$deviceNames = [SonarAppMuter.AudioSessions]::DeviceNames()
+function Remove-Installed($paths) {
+    $paths | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Remove-Item -LiteralPath $_ -Recurse -Force }
+}
+
+$saved = @($configPath, (Join-Path $legacyInstallDir 'config.json')) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1 | ForEach-Object { Get-Content -LiteralPath $_ -Raw | ConvertFrom-Json }
+$deviceNames = [SonarVolumeGuard.Audio]::DeviceNames()
 $checkedApps = if ($saved) { @($saved.Apps) } else { @('Discord') }
 $checkedDevices = if ($saved) { @($saved.Devices) } else { @('Microphone', 'Stream') | ForEach-Object { "SteelSeries Sonar - $_ (SteelSeries Sonar Virtual Audio Device)" } }
+$checkedMicrophones = if ($null -ne $saved.Microphones) { @($saved.Microphones) } else { @('SteelSeries Sonar - Microphone (SteelSeries Sonar Virtual Audio Device)') }
 
 $form = New-Object System.Windows.Forms.Form -Property @{
-    Text = 'Sonar App Muter'
-    ClientSize = New-Object System.Drawing.Size(460, 560)
-    MinimumSize = New-Object System.Drawing.Size(360, 420)
+    Text = 'Sonar Volume Guard'
+    ClientSize = New-Object System.Drawing.Size(460, 720)
+    MinimumSize = New-Object System.Drawing.Size(360, 520)
     StartPosition = 'CenterScreen'
     Font = New-Object System.Drawing.Font('Segoe UI', 9.5)
 }
 
-$appList = New-CheckedList (@($checkedApps) + [SonarAppMuter.AudioSessions]::ProcessNames()) $checkedApps
+$appList = New-CheckedList (@($checkedApps) + [SonarVolumeGuard.Audio]::ProcessNames()) $checkedApps
 $deviceList = New-CheckedList (@($checkedDevices) + $deviceNames) $checkedDevices
+$microphoneList = New-CheckedList (@($checkedMicrophones) + [SonarVolumeGuard.Audio]::MicrophoneNames()) $checkedMicrophones
 
 $appInput = New-Object System.Windows.Forms.TextBox -Property @{ Dock = 'Fill' }
 $addButton = New-Object System.Windows.Forms.Button -Property @{ Text = 'Add app'; AutoSize = $true }
@@ -279,6 +338,10 @@ $addRow = New-Object System.Windows.Forms.TableLayoutPanel -Property @{ Dock = '
 $addRow.Controls.Add($appInput, 0, 0)
 $addRow.Controls.Add($addButton, 1, 0)
 
+$levelInput = New-Object System.Windows.Forms.NumericUpDown -Property @{ Value = $(if ($null -ne $saved.MicrophoneLevel) { $saved.MicrophoneLevel } else { 100 }); Width = 60 }
+$levelRow = New-Object System.Windows.Forms.FlowLayoutPanel -Property @{ Dock = 'Fill'; AutoSize = $true; Margin = New-Object System.Windows.Forms.Padding(0, 4, 0, 0) }
+$levelRow.Controls.AddRange(@((New-Label 'Level to keep them at (%):'), $levelInput))
+
 $saveButton = New-Object System.Windows.Forms.Button -Property @{ Text = 'Save and run at startup'; AutoSize = $true }
 $removeButton = New-Object System.Windows.Forms.Button -Property @{ Text = 'Remove'; AutoSize = $true }
 $buttonRow = New-Object System.Windows.Forms.FlowLayoutPanel -Property @{ Dock = 'Fill'; AutoSize = $true; FlowDirection = 'RightToLeft'; Margin = New-Object System.Windows.Forms.Padding(0, 12, 0, 0) }
@@ -287,10 +350,13 @@ $buttonRow.Controls.AddRange(@($saveButton, $removeButton))
 $layout = New-Object System.Windows.Forms.TableLayoutPanel -Property @{ Dock = 'Fill'; ColumnCount = 1; Padding = New-Object System.Windows.Forms.Padding(12) }
 foreach ($row in @(
         @((New-Label "Apps to keep at 0 volume (not listed? type its name below):"), 'AutoSize'),
-        @($appList, 60),
+        @($appList, 40),
         @($addRow, 'AutoSize'),
         @((New-Label 'On these output devices:'), 'AutoSize'),
-        @($deviceList, 40),
+        @($deviceList, 30),
+        @((New-Label 'Microphones to keep at a fixed level, so call apps cannot change it:'), 'AutoSize'),
+        @($microphoneList, 30),
+        @($levelRow, 'AutoSize'),
         @($buttonRow, 'AutoSize'))) {
     $style = if ($row[1] -eq 'AutoSize') { New-Object System.Windows.Forms.RowStyle('AutoSize') } else { New-Object System.Windows.Forms.RowStyle('Percent', $row[1]) }
     [void]$layout.RowStyles.Add($style)
@@ -310,16 +376,17 @@ $addButton.Add_Click({
 
 $saveButton.Add_Click({
         try {
+            Remove-Installed @($legacyShortcutPath, $legacyInstallDir)
             New-Item -ItemType Directory -Force -Path $installDir | Out-Null
-            [IO.File]::WriteAllText($installedScript, (Get-Content -LiteralPath $env:SAM_SOURCE -Raw))
-            @{ Apps = @($appList.CheckedItems); Devices = @($deviceList.CheckedItems) } | ConvertTo-Json | Set-Content -LiteralPath $configPath -Encoding utf8
+            [IO.File]::WriteAllText($installedScript, (Get-Content -LiteralPath $env:SONAR_VOLUME_GUARD_SOURCE -Raw))
+            @{ Apps = @($appList.CheckedItems); Devices = @($deviceList.CheckedItems); Microphones = @($microphoneList.CheckedItems); MicrophoneLevel = [int]$levelInput.Value } | ConvertTo-Json | Set-Content -LiteralPath $configPath -Encoding utf8
             $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcutPath)
             $shortcut.TargetPath = $powershellPath
             $shortcut.Arguments = $watchArguments
             $shortcut.WindowStyle = 7
             $shortcut.Save()
             Start-Process -FilePath $powershellPath -ArgumentList $watchArguments -WindowStyle Hidden
-            Show-Message "Saved. The checked apps will stay at 0 volume on the checked devices, now and every time Windows starts.`n`nRun this file again to change the list or remove it." 'Information'
+            Show-Message "Saved. The checked apps will stay at 0 volume on the checked devices, and the checked microphones at $([int]$levelInput.Value)%, now and every time Windows starts.`n`nRun this file again to change the lists or remove it." 'Information'
             $form.Close()
         }
         catch { Show-Message "Could not save: $_" 'Error' }
@@ -327,7 +394,7 @@ $saveButton.Add_Click({
 
 $removeButton.Add_Click({
         try {
-            @($shortcutPath, $installDir) | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Remove-Item -LiteralPath $_ -Recurse -Force }
+            Remove-Installed @($shortcutPath, $installDir, $legacyShortcutPath, $legacyInstallDir)
             Show-Message "Removed. Apps that were set to 0 stay at 0 until you raise them in the volume mixer (Win+R, sndvol)." 'Information'
             $form.Close()
         }
