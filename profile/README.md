@@ -1,57 +1,41 @@
 <div align="center">
-
-# Project Graphite
-
-**A place where things get built, and stay built.**
-
-[project-graphite.com](https://project-graphite.com)
-
+  <img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.svg" alt="Project Graphite" width="100%">
 </div>
 
----
+Project Graphite is a place for building projects and keeping them running. Each project has its
+own repository, and the ones that run on the web are deployed from one shared setup. The member
+and project hub lives at [project-graphite.com](https://project-graphite.com).
 
-### What this is
+## Live on the web
 
-Every project built here gets its own repository. Deployable web projects get a subdomain and a
-real deployment; libraries, desktop tools and work in progress are labelled by status. The
-Graphite Hub is generated from the same registry that describes deployment state.
+| Project | What it is |
+| :--- | :--- |
+| [Graphite Hub](https://project-graphite.com) ([repo](https://github.com/Project-Graphite/graphite-hub)) | The member and project hub |
+| [Strata](https://strata.project-graphite.com) ([repo](https://github.com/Project-Graphite/strata)) | A personal workspace: dashboard, agenda, notes, whiteboards, subscriptions and files |
+| [Graphite Tracker](https://graphite-tracker.project-graphite.com) ([repo](https://github.com/Project-Graphite/graphite-tracker)) | A tracker for movies, television, anime, manga, manhwa and games |
+| [Maat](https://maat.project-graphite.com) ([repo](https://github.com/Project-Graphite/Maat)) | A distributed online judge that runs untrusted C++ and Python code in locked-down Docker sandboxes. By [Omar-Mohamed24](https://github.com/Omar-Mohamed24) |
+| [PixelPocket](https://pixelpocket.project-graphite.com) ([repo](https://github.com/Project-Graphite/pixelpocket)) | Play Game Boy games in your browser, on a C++ emulator compiled to WebAssembly |
+| [Digital to Physical](https://digital-to-physical.project-graphite.com) ([repo](https://github.com/Project-Graphite/digital-to-physical)) | Turn digital comic archives into print-ready PDFs |
+| [Console](https://github.com/Project-Graphite/console) | A web console for the Project Graphite VPS. Sign-in required |
 
-It started as one person's way of keeping a track record, and is open to people they work with.
-Projects keep their authors' names on them.
+## Desktop and tools
 
-### How it works
+| Project | What it is |
+| :--- | :--- |
+| [Beacon](https://github.com/Project-Graphite/beacon) | Every Claude Code session on your Windows PC in one small panel |
+| [Duet](https://github.com/Project-Graphite/duet) | Your Android phone's audio, screen, notifications and files on your Windows PC |
+| [Stagehand](https://github.com/Project-Graphite/stagehand) | An app for running a Lian Li case: synced lyrics on the case screen, plus its lights, fans and screens |
+| [Windhawk mods](https://github.com/Project-Graphite/windhawk-mods) | Windhawk mods for Windows 11 |
+| [dotagents](https://github.com/Project-Graphite/dotagents) | One set of rules and skills for several coding agents, rebuilt on any Windows machine |
 
-One repository per project. A project that has a front end, an API and a worker keeps all three in
-the same repository, in separate folders — not spread across three repositories.
+## The platform
 
-```
-my-project/
-├── frontend/Dockerfile
-├── server/Dockerfile
-└── worker/Dockerfile
-```
+| Repository | What it holds |
+| :--- | :--- |
+| [platform](https://github.com/Project-Graphite/platform) | How every project is deployed |
+| [project-template](https://github.com/Project-Graphite/project-template) | The starting point for a new project |
+| [actions](https://github.com/Project-Graphite/actions) | Shared GitHub Actions workflows |
+| [graphite-ui](https://github.com/Project-Graphite/graphite-ui) | Shared design tokens and React components |
+| [docs](https://github.com/Project-Graphite/docs) | The handbook |
 
-A top-level folder containing a `Dockerfile` is a service. CI uses that convention to decide what
-to lint, build and publish, so adding a service means adding a folder and, for a deployed project,
-listing it in the project's values in [`platform`](https://github.com/project-graphite/platform).
-
-Projects created from the template call the shared workflows in `actions`, so the build and deploy
-path is defined once and improvements reach every project that uses them.
-
-### Adding a project
-
-1. Create your repository from the project template.
-2. Build it. Give each deployable folder a `Dockerfile`.
-3. Fill in its `.graphite.yml` with a name, summary, status and deployment, and push it to `main`.
-4. Once the entry validates, a listed project gets a card on the site. A deployable project gets
-   its subdomain once its `deploy/<slug>/` folder is merged in `platform` and an owner has added
-   its secrets.
-
-Full instructions are in [CONTRIBUTING.md](https://github.com/project-graphite/.github/blob/main/CONTRIBUTING.md).
-
-### The bar
-
-A project is listed once it has a README that explains what it is and instructions someone else
-could follow to run it. Deployable projects add a screenshot and live link before being marked
-`live`. Work in progress and source-only projects are welcome and labelled as such. Abandoned
-work is labelled too, rather than quietly deleted.
+To add a project, start with the [contributing guide](https://github.com/Project-Graphite/.github/blob/main/CONTRIBUTING.md).
