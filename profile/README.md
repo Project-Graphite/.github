@@ -23,10 +23,11 @@ and project hub lives at [project-graphite.com](https://project-graphite.com).
 | Project | What it is |
 | :--- | :--- |
 | [Beacon](https://github.com/Project-Graphite/beacon) | Every Claude Code session on your Windows PC in one small panel |
-| [Duet](https://github.com/Project-Graphite/duet) | Your Android phone's audio, screen, notifications and files on your Windows PC |
+| [Duet](https://github.com/Project-Graphite/duet) | Your Android phone's screen, sound, camera, notifications, files and clipboard on your Windows PC |
 | [Stagehand](https://github.com/Project-Graphite/stagehand) | An app for running a Lian Li case: synced lyrics on the case screen, plus its lights, fans and screens |
 | [Windhawk mods](https://github.com/Project-Graphite/windhawk-mods) | Windhawk mods for Windows 11 |
 | [dotagents](https://github.com/Project-Graphite/dotagents) | One set of rules and skills for several coding agents, rebuilt on any Windows machine |
+| [scripts](https://github.com/Project-Graphite/scripts) | Small single-file scripts, such as Sonar Volume Guard for SteelSeries Sonar |
 
 ## The platform
 
