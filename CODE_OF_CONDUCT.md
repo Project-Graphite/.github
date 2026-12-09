@@ -1,12 +1,8 @@
 # Code of conduct
 
-Project Graphite is committed to a welcoming, respectful, and harassment-free community.
+Be respectful. Give feedback on the work, not the person. Harassment, threats, discrimination and
+doxxing are not acceptable, and maintainers may edit or remove contributions and restrict
+participation to protect the community.
 
-Be considerate, give actionable feedback, respect differing experience levels, and keep technical
-disagreements focused on the work. Harassment, threats, discrimination, doxxing, and deliberate disruption
-are not acceptable.
-
-Maintainers may edit or remove contributions and restrict participation when necessary to protect the
-community. To report conduct privately, email the address on the
-[Project Graphite organization profile](https://github.com/Project-Graphite). Reports will be handled as
-confidentially as practical.
+To report conduct, use [private vulnerability reporting](https://github.com/Project-Graphite/.github/security/advisories/new)
+on this repository, or contact a maintainer directly.
