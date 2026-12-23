@@ -24,7 +24,7 @@ Each of these works on its own. Where two of them fit together, you switch that 
 
 | Project | What it is |
 | :--- | :--- |
-| [Lattice](https://github.com/Project-Graphite/lattice) | Claude Code, Codex and Antigravity in one native Windows window, next to your terminals, folders, Git and the web |
+| [Lattice](https://github.com/Project-Graphite/lattice) | Claude Code, Codex and Antigravity in one native window on Windows or Linux, next to your terminals, folders, Git and the web |
 | [Beacon](https://github.com/Project-Graphite/beacon) | Every Claude Code, Codex, Antigravity and GitHub Copilot session on your Windows PC in one small panel |
 | [Slate](https://github.com/Project-Graphite/slate) | Your Windows PC on an Android tablet: media, keys, volumes, system stats, batteries and coding agents. No installer yet, so you build it yourself |
 | [Duet](https://github.com/Project-Graphite/duet) | Your Android phone's screen, sound, camera, notifications, files and clipboard on your Windows PC |
