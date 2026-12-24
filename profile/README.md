@@ -20,13 +20,14 @@ and project hub lives at [project-graphite.com](https://project-graphite.com).
 
 ## Desktop and tools
 
-Each of these works on its own. Where two of them fit together, you switch that on yourself.
+Each of these works on its own. Beacon, Lattice, Slate and Duet also fit together, and with Strata above,
+and you switch that on yourself: see [the Graphite Suite](https://github.com/Project-Graphite/.github/blob/main/GRAPHITE-SUITE.md).
 
 | Project | What it is |
 | :--- | :--- |
 | [Lattice](https://github.com/Project-Graphite/lattice) | Claude Code, Codex and Antigravity in one native window on Windows or Linux, next to your terminals, folders, Git and the web |
 | [Beacon](https://github.com/Project-Graphite/beacon) | Every Claude Code, Codex, Antigravity and GitHub Copilot session on your Windows PC in one small panel |
-| [Slate](https://github.com/Project-Graphite/slate) | Your Windows PC on an Android tablet: media, keys, volumes, system stats, batteries and coding agents. No installer yet, so you build it yourself |
+| [Slate](https://github.com/Project-Graphite/slate) | Your Windows PC on an Android tablet or phone: media, keys, volumes, system stats, batteries and coding agents |
 | [Duet](https://github.com/Project-Graphite/duet) | Your Android phone's screen, sound, camera, notifications, files and clipboard on your Windows PC |
 | [Stagehand](https://github.com/Project-Graphite/stagehand) | Amr's own app for running a Lian Li case: synced lyrics on the case screen, plus its lights, fans and screens. Anyone is free to adapt it |
 | [Windhawk mods](https://github.com/Project-Graphite/windhawk-mods) | Windhawk mods for Windows 11 |
