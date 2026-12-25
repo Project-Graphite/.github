@@ -1,6 +1,6 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.png" width="100%" alt="Project Graphite, by Amr, Omar and Assem, beside a letter A drawn in small dots like the tip of a pencil"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.png" width="100%" alt="Project Graphite, anyone can join in, beside a letter A drawn in small dots like the tip of a pencil"></p>
 
-Project Graphite is Amr, Omar and Assem, and whatever we're building at the moment. So far that's a Game Boy that runs in a browser tab, song lyrics on a PC case, comics you can print and fold into a booklet, and about a dozen other things.
+Project Graphite is anyone who wants to build something with us, and whatever we're building at the moment. So far that's a Game Boy that runs in a browser tab, song lyrics on a PC case, comics you can print and fold into a booklet, and about a dozen other things.
 
 It's named after a pencil that never stops writing. Graphite writes by leaving a little of itself on the page, layer after layer. So when one of our projects stops, it gets archived with its history intact. Nobody quietly deletes it.
 
@@ -54,4 +54,4 @@ Nearly everything on the web runs on one small server. These keep it going:
 
 ## Add yours
 
-There's room for more, and the boring parts are already done: checks, a web address and somewhere to run. The [contributing guide](https://github.com/Project-Graphite/.github/blob/main/CONTRIBUTING.md) shows the way in.
+Anyone can join in. Improve one of these with a pull request, or bring a project of your own. The boring parts are already done: checks, a web address and somewhere to run. The [contributing guide](https://github.com/Project-Graphite/.github/blob/main/CONTRIBUTING.md) shows the way in.

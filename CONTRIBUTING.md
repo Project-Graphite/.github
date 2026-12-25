@@ -1,5 +1,9 @@
 # Contributing
 
+Anyone can contribute. To improve a project, fork its repository and open a pull request. To join
+with a project of your own, [leave us a message](https://project-graphite.com/messages) that says
+what you'd like to build.
+
 Each project lives in its own repository. Create it from
 [project-template](https://github.com/Project-Graphite/project-template) with *Use this template*,
 and name it in lowercase with hyphens: the name becomes its hostname, so `game-forge` is served at
