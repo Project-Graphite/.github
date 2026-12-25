@@ -22,10 +22,14 @@ them, and they are off until you switch them on.
 
 **Personal mods** fit one person's setup, such as
 [Stagehand](https://github.com/Project-Graphite/stagehand), Amr's app for Amr's own PC case. They are
-off until you switch them on, too. Where an app takes mods from a folder, as
-[Lattice does](https://github.com/Project-Graphite/lattice/blob/main/docs/mods.md), a personal mod lives
-in its owner's repository and the app knows nothing about it. Slate and Duet have no such folder yet, so
-their Stagehand mods are built in.
+off until you switch them on, too. A personal mod is a folder with a `mod.json`. It lives in its owner's
+repository, you copy it into the app's `mods` folder, and the app knows nothing about it.
+
+| App | What a personal mod can add |
+| :--- | :--- |
+| [Lattice](https://github.com/Project-Graphite/lattice/blob/main/docs/mods.md) | Web pages, commands, side panels, tables of agents that work together, places, and colours and size |
+| [Slate](https://github.com/Project-Graphite/slate/blob/main/docs/mods.md) | Keys for an app on the PC, with voice commands and routine steps, and a player for Spotify |
+| [Duet](https://github.com/Project-Graphite/duet/blob/main/docs/mods.md) | Keys for an app on the PC, on the phone's Home and in the PC's search |
 
 To choose between them: if anyone who has both apps would want it, it is a suite mod. If it needs one
 person's hardware, folders or habits, it is a personal mod.
@@ -48,8 +52,8 @@ person's hardware, folders or habits, it is a personal mod.
    Unknown values are ignored, and a mismatch says which app to update.
 9. **Cleans up after itself only.** Uninstalling removes what the app added, and leaves anything another
    installed app still uses.
-10. **Nothing needs a personal mod.** An app may offer one that is off at first. No feature, button or
-    text may depend on it.
+10. **Nothing needs a personal mod.** No app names one in its code, and no feature, button or text
+    depends on it.
 
 ## How two apps on one PC connect
 
