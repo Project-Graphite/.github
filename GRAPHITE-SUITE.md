@@ -34,8 +34,8 @@ person's hardware, folders or habits, it is a personal mod.
 
 1. **Works alone.** With none of the other apps installed, every visible button does something.
 2. **One entry for each other app.** It has its own switch on the app's mods page, and is never hidden
-   inside a wider feature such as "Coding agents" or "Calendar". Duet does not follow this yet: one switch
-   covers Beacon and Lattice.
+   inside a wider feature such as "Coding agents" or "Calendar". Two apps may share a switch when they do
+   the same job there, as Beacon and Lattice do in Duet.
 3. **Off at first.** A new install starts with the other apps off, and an existing install keeps its
    settings after an update. An app's own version of an idea, such as Beacon inside Lattice, is a normal
    feature and can be on.
