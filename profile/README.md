@@ -1,46 +1,57 @@
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.svg" alt="Project Graphite" width="100%">
-</div>
+<p align="center"><img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.png" width="100%" alt="Project Graphite, by Amr, Omar and Assem, beside a letter A drawn in small dots like the tip of a pencil"></p>
 
-Project Graphite is a place for building projects and keeping them running. Each project has its
-own repository, and the ones that run on the web are deployed from one shared setup. The member
-and project hub lives at [project-graphite.com](https://project-graphite.com).
+Project Graphite is Amr, Omar and Assem, and whatever we're building at the moment. So far that's a Game Boy that runs in a browser tab, song lyrics on a PC case, comics you can print and fold into a booklet, and about a dozen other things.
 
-## Live on the web
+It's named after a pencil that never stops writing. Graphite writes by leaving a little of itself on the page, layer after layer. So when one of our projects stops, it gets archived with its history intact. Nobody quietly deletes it.
 
-| Project | What it is |
+Every project has a page with its story at [project-graphite.com](https://project-graphite.com). The code is here.
+
+## Three to start with
+
+| [![A Game Boy screen with a pixel smile, from the PixelPocket home page](https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/pixelpocket.webp)](https://project-graphite.com/pixelpocket) | [![A PC case screen showing a song's cover art and its lyrics, with the current words lit up](https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/stagehand.webp)](https://project-graphite.com/stagehand) | [![Ten pages of a small comic laid out for printing in Digital to Physical](https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/digital-to-physical.webp)](https://project-graphite.com/digital-to-physical) |
+| --- | --- | --- |
+| **[PixelPocket](https://project-graphite.com/pixelpocket)** by [Omar](https://project-graphite.com/members/omar-mohamed24) and [Amr](https://project-graphite.com/amr)<br>A Game Boy emulator written from scratch in C++. It runs right in the page, and your saves follow your account. | **[Stagehand](https://project-graphite.com/stagehand)** by [Amr](https://project-graphite.com/amr)<br>The words to the song that's playing, on the little screen built into a PC case. | **[Digital to Physical](https://project-graphite.com/digital-to-physical)** by [Assem](https://project-graphite.com/members/bluocaroot)<br>Drop in a digital comic and get a PDF you can print, fold and bind. |
+
+## Try one now
+
+These run on the web, so there's nothing to install.
+
+| Open it | What it's for | Code |
+| :--- | :--- | :--- |
+| [PixelPocket](https://pixelpocket.project-graphite.com) | Game Boy games in your browser, from the library or from a file you own | [pixelpocket](https://github.com/Project-Graphite/pixelpocket) |
+| [Ma'at](https://maat.project-graphite.com) | Solve a problem in C++ or Python and find out in seconds whether you got it right. By Omar | [Maat](https://github.com/Project-Graphite/Maat) |
+| [Digital to Physical](https://digital-to-physical.project-graphite.com) | Comics you can hold again. Your files never leave your browser | [digital-to-physical](https://github.com/Project-Graphite/digital-to-physical) |
+| [Strata](https://strata.project-graphite.com) | Your tasks, calendar, notes, whiteboards, spending and files in one place. There's an Android app too | [strata](https://github.com/Project-Graphite/strata) |
+| [Graphite Tracker](https://graphite-tracker.project-graphite.com) | One list for the movies, shows, anime, manga and games you're in the middle of | [graphite-tracker](https://github.com/Project-Graphite/graphite-tracker) |
+
+## Put one on your desk
+
+| Project | What it's for |
 | :--- | :--- |
-| [Graphite Hub](https://project-graphite.com) | The member and project hub |
-| [Strata](https://strata.project-graphite.com) ([repo](https://github.com/Project-Graphite/strata)) | A personal workspace: dashboard, agenda, notes, whiteboards, subscriptions and files |
-| [Graphite Tracker](https://graphite-tracker.project-graphite.com) ([repo](https://github.com/Project-Graphite/graphite-tracker)) | A tracker for movies, television, anime, manga, manhwa and games |
-| [Maat](https://maat.project-graphite.com) ([repo](https://github.com/Project-Graphite/Maat)) | A distributed online judge that runs untrusted C++ and Python code in locked-down Docker sandboxes. By [Omar-Mohamed24](https://github.com/Omar-Mohamed24) |
-| [PixelPocket](https://pixelpocket.project-graphite.com) ([repo](https://github.com/Project-Graphite/pixelpocket)) | Play Game Boy games in your browser, on a C++ emulator compiled to WebAssembly |
-| [Digital to Physical](https://digital-to-physical.project-graphite.com) ([repo](https://github.com/Project-Graphite/digital-to-physical)) | Turn digital comic archives into print-ready PDFs |
-| [Console](https://github.com/Project-Graphite/console) | A web console for Project Graphite's own server, for its members only |
+| [Slate](https://github.com/Project-Graphite/slate) | Gives an old Android tablet a job: it sits next to your keyboard, shows what your PC is up to and lets you control it by touch |
+| [Lattice](https://github.com/Project-Graphite/lattice) | Claude Code, Codex and Antigravity in one window, next to your terminals, files and Git. For Windows and Linux |
+| [Beacon](https://github.com/Project-Graphite/beacon) | A small pill on your screen that says which coding agent is waiting for you |
+| [Duet](https://github.com/Project-Graphite/duet) | Your Android phone on your Windows PC, and your PC on your phone |
+| [Stagehand](https://github.com/Project-Graphite/stagehand) | Lyrics, lights and screens for one particular Lian Li case. Yours to adapt |
+| [Windhawk mods](https://github.com/Project-Graphite/windhawk-mods) | Taskbar buttons and window shortcuts for Windows 11 |
+| [dotagents](https://github.com/Project-Graphite/dotagents) | Write a rule for your coding agents once, and all of them follow it |
+| [Scripts](https://github.com/Project-Graphite/scripts) | Small ones, such as the one that stops call apps from turning your microphone down |
 
-## Desktop and tools
+They all work on their own. Slate, Lattice, Beacon, Duet and Strata can also talk to each other once you switch that on, and [the Graphite Suite](https://github.com/Project-Graphite/.github/blob/main/GRAPHITE-SUITE.md) says how.
 
-Each of these works on its own. Beacon, Lattice, Slate and Duet also fit together, and with Strata above,
-and you switch that on yourself: see [the Graphite Suite](https://github.com/Project-Graphite/.github/blob/main/GRAPHITE-SUITE.md).
+## Behind the scenes
 
-| Project | What it is |
+Nearly everything on the web runs on one small server. These keep it going:
+
+| Repository | What it does |
 | :--- | :--- |
-| [Lattice](https://github.com/Project-Graphite/lattice) | Claude Code, Codex and Antigravity in one native window on Windows or Linux, next to your terminals, folders, Git and the web |
-| [Beacon](https://github.com/Project-Graphite/beacon) | Every Claude Code, Codex, Antigravity and GitHub Copilot session on your Windows PC in one small panel |
-| [Slate](https://github.com/Project-Graphite/slate) | Your Windows PC on an Android tablet or phone: media, keys, volumes, system stats, batteries and coding agents |
-| [Duet](https://github.com/Project-Graphite/duet) | Your Android phone's screen, sound, camera, notifications, files and clipboard on your Windows PC |
-| [Stagehand](https://github.com/Project-Graphite/stagehand) | Amr's own app for running a Lian Li case: synced lyrics on the case screen, plus its lights, fans and screens. Anyone is free to adapt it |
-| [Windhawk mods](https://github.com/Project-Graphite/windhawk-mods) | Windhawk mods for Windows 11 |
-| [dotagents](https://github.com/Project-Graphite/dotagents) | One set of rules and skills for several coding agents, rebuilt on any Windows machine |
-| [scripts](https://github.com/Project-Graphite/scripts) | Small single-file scripts, such as Sonar Volume Guard for SteelSeries Sonar |
+| [platform](https://github.com/Project-Graphite/platform) | Puts every project online. A deploy is a merge here |
+| [console](https://github.com/Project-Graphite/console) | The page we watch the server from |
+| [actions](https://github.com/Project-Graphite/actions) | The checks and builds that nearly all of these share |
+| [project-template](https://github.com/Project-Graphite/project-template) | Where a new project starts |
+| [graphite-ui](https://github.com/Project-Graphite/graphite-ui) | The colours, type and components our web tools share |
+| [modules](https://github.com/Project-Graphite/modules) | Parts that several of the desktop apps share |
 
-## The platform
+## Add yours
 
-| Repository | What it holds |
-| :--- | :--- |
-| [platform](https://github.com/Project-Graphite/platform) | How every project is deployed |
-| [project-template](https://github.com/Project-Graphite/project-template) | The starting point for a new project |
-| [actions](https://github.com/Project-Graphite/actions) | Shared GitHub Actions workflows |
-| [graphite-ui](https://github.com/Project-Graphite/graphite-ui) | Shared design tokens and React components |
-
-To add a project, start with the [contributing guide](https://github.com/Project-Graphite/.github/blob/main/CONTRIBUTING.md).
+There's room for more, and the boring parts are already done: checks, a web address and somewhere to run. The [contributing guide](https://github.com/Project-Graphite/.github/blob/main/CONTRIBUTING.md) shows the way in.
