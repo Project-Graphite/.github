@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.png" width="100%" alt="Project Graphite, anyone can join in, beside a letter A drawn in small dots like the tip of a pencil"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.png" width="100%" alt="Project Graphite beside a letter A drawn in small dots like the tip of a pencil"></p>
 
 Project Graphite is anyone who wants to build something with us, and whatever we're building at the moment. So far that's a Game Boy that runs in a browser tab, song lyrics on a PC case, comics you can print and fold into a booklet, and about a dozen other things.
 
