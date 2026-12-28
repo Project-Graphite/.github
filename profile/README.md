@@ -1,8 +1,8 @@
 <p align="center"><img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.png" width="100%" alt="Project Graphite beside a letter A drawn in small dots like the tip of a pencil"></p>
 
-Project Graphite is anyone who wants to build something with us, and whatever we're building at the moment. So far that's a Game Boy that runs in a browser tab, song lyrics on a PC case, comics you can print and fold into a booklet, and about a dozen other things.
+Project Graphite is a group of people building apps, games and websites together. Explore a Game Boy emulator that runs in your browser, song lyrics on a PC case and comics you can print and fold into a booklet.
 
-It's named after a pencil that never stops writing. Graphite writes by leaving a little of itself on the page, layer after layer. So when one of our projects stops, it gets archived with its history intact. Nobody quietly deletes it.
+Graphite leaves a mark on the page. We keep a record of each project, too. When work ends, we archive the project with its history intact.
 
 Every project has a page with its story at [project-graphite.com](https://project-graphite.com). The code is here.
 
@@ -37,7 +37,7 @@ These run on the web, so there's nothing to install.
 | [dotagents](https://github.com/Project-Graphite/dotagents) | Write a rule for your coding agents once, and all of them follow it |
 | [Scripts](https://github.com/Project-Graphite/scripts) | Small ones, such as the one that stops call apps from turning your microphone down |
 
-They all work on their own. Slate, Lattice, Beacon, Duet and Strata can also talk to each other once you switch that on, and [the Graphite Suite](https://github.com/Project-Graphite/.github/blob/main/GRAPHITE-SUITE.md) says how.
+Each app works independently. See [the Graphite Suite](https://github.com/Project-Graphite/.github/blob/main/GRAPHITE-SUITE.md) to connect Slate, Lattice, Beacon, Duet and Strata.
 
 ## Behind the scenes
 
@@ -54,4 +54,4 @@ Nearly everything on the web runs on one small server. These keep it going:
 
 ## Add yours
 
-Anyone can join in. Improve one of these with a pull request, or bring a project of your own. The boring parts are already done: checks, a web address and somewhere to run. The [contributing guide](https://github.com/Project-Graphite/.github/blob/main/CONTRIBUTING.md) shows the way in.
+Improve one of these with a pull request, or bring a project of your own. CI checks, hosting and a `project-graphite.com` subdomain are already set up. The [contributing guide](https://github.com/Project-Graphite/.github/blob/main/CONTRIBUTING.md) shows the way in.

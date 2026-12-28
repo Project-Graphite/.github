@@ -1,9 +1,8 @@
 # The Graphite Suite
 
-Beacon, Lattice, Slate, Duet and Strata are separate apps. Install one and it does its whole job
-alone. Install two that fit together and you can switch the connection on. On a new install nothing
-connects by itself, with one exception: Lattice has Beacon's engine built in, and uses the Beacon app
-instead while that is open.
+Beacon, Lattice, Slate, Duet and Strata each work independently. Enable connections between compatible apps as needed.
+
+One connection is automatic. Lattice uses its built-in Beacon engine unless the Beacon app is open, in which case it uses the app.
 
 ## What each app is for
 
@@ -20,10 +19,7 @@ instead while that is open.
 **Suite mods** connect two Graphite apps. They are built into the app that shows them, everyone gets
 them, and they are off until you switch them on.
 
-**Personal mods** fit one person's setup, such as
-[Stagehand](https://github.com/Project-Graphite/stagehand), Amr's app for Amr's own PC case. They are
-off until you switch them on, too. A personal mod is a folder with a `mod.json`. It lives in its owner's
-repository, you copy it into the app's `mods` folder, and the app knows nothing about it.
+**Personal mods** adapt an app to one person's setup, such as [Stagehand](https://github.com/Project-Graphite/stagehand) for Amr's PC case. Copy the folder containing `mod.json` from its owner's repository into the app's `mods` folder. The mod stays off until you enable it.
 
 | App | What a personal mod can add |
 | :--- | :--- |
@@ -43,17 +39,15 @@ person's hardware, folders or habits, it is a personal mod.
 3. **Off at first.** A new install starts with the other apps off, and an existing install keeps its
    settings after an update. An app's own version of an idea, such as Beacon inside Lattice, is a normal
    feature and can be on.
-4. **Off costs nothing.** No background checks, open connections, buttons or commands.
+4. **Disabled connections stay inactive.** No background checks, open connections, buttons or commands.
 5. **Says where it stands.** Off, not installed, needs setting up, working or problem, in a plain
    sentence, with a link to get what is missing.
 6. **Own data first.** If the app can do something itself, the other app only adds to it.
 7. **No surprise names.** An error mentions another app only when its mod is on.
 8. **Versioned connection.** The app that offers a connection documents it and sends a version number.
    Unknown values are ignored, and a mismatch says which app to update.
-9. **Cleans up after itself only.** Uninstalling removes what the app added, and leaves anything another
-   installed app still uses.
-10. **Nothing needs a personal mod.** No app names one in its code, and no feature, button or text
-    depends on it.
+9. **Keep shared resources.** Uninstalling removes only what the app added and leaves anything another installed app still uses.
+10. **Personal mods are optional.** App code never names a personal mod. Features, buttons and text work independently of it.
 
 ## How two apps on one PC connect
 
