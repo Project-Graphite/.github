@@ -1,16 +1,16 @@
 <p align="center"><img src="https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/banner.png" width="100%" alt="Project Graphite beside a letter A drawn in small dots like the tip of a pencil"></p>
 
-Project Graphite is a group of people building apps, games and websites together. Explore a Game Boy emulator that runs in your browser, song lyrics on a PC case and comics you can print and fold into a booklet.
+Project Graphite is a group of people building apps, games and websites together. Explore a Game Boy emulator that runs in your browser and comics you can print and fold into a booklet.
 
 Graphite leaves a mark on the page. We keep a record of each project, too. When work ends, we archive the project with its history intact.
 
 Every project has a page with its story at [project-graphite.com](https://project-graphite.com). The code is here.
 
-## Three to start with
+## Two to start with
 
-| [![A Game Boy screen with a pixel smile, from the PixelPocket home page](https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/pixelpocket.webp)](https://project-graphite.com/pixelpocket) | [![A PC case screen showing a song's cover art and its lyrics, with the current words lit up](https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/stagehand.webp)](https://project-graphite.com/stagehand) | [![Ten pages of a small comic laid out for printing in Digital to Physical](https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/digital-to-physical.webp)](https://project-graphite.com/digital-to-physical) |
-| --- | --- | --- |
-| **[PixelPocket](https://project-graphite.com/pixelpocket)** by [Omar](https://project-graphite.com/members/omar-mohamed24) and [Amr](https://project-graphite.com/amr)<br>A Game Boy emulator written from scratch in C++. It runs right in the page, and your saves follow your account. | **[Stagehand](https://project-graphite.com/stagehand)** by [Amr](https://project-graphite.com/amr)<br>The words to the song that's playing, on the little screen built into a PC case. | **[Digital to Physical](https://project-graphite.com/digital-to-physical)** by [Assem](https://project-graphite.com/members/bluocaroot)<br>Drop in a digital comic and get a PDF you can print, fold and bind. |
+| [![A Game Boy screen with a pixel smile, from the PixelPocket home page](https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/pixelpocket.webp)](https://project-graphite.com/pixelpocket) | [![Ten pages of a small comic laid out for printing in Digital to Physical](https://raw.githubusercontent.com/Project-Graphite/.github/main/profile/.images/digital-to-physical.webp)](https://project-graphite.com/digital-to-physical) |
+| --- | --- |
+| **[PixelPocket](https://project-graphite.com/pixelpocket)** by [Omar](https://project-graphite.com/members/omar-mohamed24) and [Amr](https://project-graphite.com/amr)<br>A Game Boy emulator written from scratch in C++. It runs right in the page, and your saves follow your account. | **[Digital to Physical](https://project-graphite.com/digital-to-physical)** by [Assem](https://project-graphite.com/members/bluocaroot)<br>Drop in a digital comic and get a PDF you can print, fold and bind. |
 
 ## Try one now
 
@@ -32,7 +32,6 @@ These run on the web, so there's nothing to install.
 | [Lattice](https://github.com/Project-Graphite/lattice) | Claude Code, Codex and Antigravity in one window, next to your terminals, files and Git. For Windows and Linux |
 | [Beacon](https://github.com/Project-Graphite/beacon) | A small pill on your screen that says which coding agent is waiting for you |
 | [Duet](https://github.com/Project-Graphite/duet) | Your Android phone on your Windows PC, and your PC on your phone |
-| [Stagehand](https://github.com/Project-Graphite/stagehand) | Lyrics, lights and screens for one particular Lian Li case. Yours to adapt |
 | [Windhawk mods](https://github.com/Project-Graphite/windhawk-mods) | Taskbar buttons and window shortcuts for Windows 11 |
 | [dotagents](https://github.com/Project-Graphite/dotagents) | Write a rule for your coding agents once, and all of them follow it |
 | [Scripts](https://github.com/Project-Graphite/scripts) | Small ones, such as the one that stops call apps from turning your microphone down |
