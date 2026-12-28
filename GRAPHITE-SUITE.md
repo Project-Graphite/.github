@@ -19,7 +19,7 @@ One connection is automatic. Lattice uses its built-in Beacon engine unless the 
 **Suite mods** connect two Graphite apps. They are built into the app that shows them, everyone gets
 them, and they are off until you switch them on.
 
-**Personal mods** adapt an app to one person's setup, such as [Stagehand](https://github.com/Project-Graphite/stagehand) for Amr's PC case. Copy the folder containing `mod.json` from its owner's repository into the app's `mods` folder. The mod stays off until you enable it.
+**Personal mods** adapt an app to one person's setup. Copy the folder containing `mod.json` from its owner's repository into the app's `mods` folder. The mod stays off until you enable it.
 
 | App | What a personal mod can add |
 | :--- | :--- |
@@ -69,7 +69,6 @@ Beacon and Lattice offer the same kind of connection. A new app that offers one 
 | Beacon | [Sessions, waiting requests and answers](https://github.com/Project-Graphite/beacon/blob/main/docs/reference/connection.md) |
 | Lattice | [Sessions, usage and limits, and starting and messaging a session](https://github.com/Project-Graphite/lattice/blob/main/docs/connection.md) |
 | Strata | [A web API](https://github.com/Project-Graphite/strata/blob/main/docs/reference/api-stable.md), with an access token instead of a pipe |
-| Stagehand | [A few local web addresses](https://github.com/Project-Graphite/stagehand/blob/main/docs/reference/local-http.md) without a token or a version, for personal mods only |
 
 ## Less is more
 
